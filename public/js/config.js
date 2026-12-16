@@ -1,7 +1,7 @@
 /* Everything you are likely to change lives in this file. */
 window.APP_CONFIG = {
   brand: {
-    name: "Candere",
+    name: "CANDERE Lifestyle Jewellery",
     // Save the Candere logo in public/assets and set this to e.g. "assets/logo.png".
     // While empty, the letter "C" is shown.
     logo: ""
@@ -10,7 +10,7 @@ window.APP_CONFIG = {
   // One entry per store. The QR code for a store points to  .../?store=<key>
   stores: {
     "chennai": {
-      name: "Candere-Chennai",
+      name: "Ashok Nagar, Chennai",
       // NOTE: this is the ProManage review box (for the demo). Replace with Candere's link before real use.
       googleReviewUrl: "https://www.google.com/search?q=promanage#lrd=0x3a525d2bdb461105:0xc46b7b03a93e49fd,3,,,,"
     }

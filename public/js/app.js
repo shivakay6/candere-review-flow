@@ -215,11 +215,11 @@
       <section class="card head">${brandHead()}</section>
       <form class="card" id="form" novalidate>
         ${back}
-        <p class="info">Please share your details so ${esc(C.brand.name)} can reach out to you.</p>
-        <label for="name">Your name</label>
+        <p class="info">We'd like to make things right. Please share your details so our team can connect with you.</p>
+        <label for="name">Your name (optional)</label>
         <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Enter your name" value="${esc(state.name)}">
-        <label for="phone">Phone number</label>
-        <div class="phone"><span>+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" value="${esc(state.phone)}"></div>
+        <label for="phone">Phone number (optional)</label>
+        <div class="phone"><span>+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile number" value="${esc(state.phone)}"></div>
         <p class="error" id="error" hidden></p>
         <button class="btn primary" id="proceed">Proceed to Google</button>
       </form>`);
@@ -233,11 +233,7 @@
     };
     $("#form").onsubmit = e => {
       e.preventDefault();
-      const msg = !state.name.trim() ? "Please enter your name."
-        : !/^[6-9]\d{9}$/.test(state.phone) ? "Please enter a valid 10-digit mobile number." : "";
-      $("#error").textContent = msg;
-      $("#error").hidden = !msg;
-      if (!msg) proceed();
+      proceed();
     };
   }
 
@@ -279,7 +275,7 @@
     const fail = m => { error.textContent = m; error.hidden = false; button.disabled = false; button.textContent = "Proceed to Google"; };
     button.disabled = true;
     button.textContent = "Opening Google...";
-    const payload = { storeKey, store: store.name, name: state.name.trim(), phone: "+91" + state.phone,
+    const payload = { storeKey, store: store.name, name: state.name.trim(), phone: state.phone ? "+91" + state.phone : "",
       issues: labels(state.issues), comment: state.comment.trim(), submittedAt: new Date().toISOString() };
     try {
       let delivered = false;

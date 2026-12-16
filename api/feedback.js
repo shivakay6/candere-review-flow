@@ -10,11 +10,10 @@ module.exports = async function handler(req, res) {
   if (!process.env.FEEDBACK_WEBHOOK_URL) return send(501, { error: "not_configured" });
 
   const b = req.body || {};
-  const phone = clean(b.phone, 13);
-  if (!clean(b.name, 80) || !/^\+91[6-9]\d{9}$/.test(phone)) return send(400, { error: "invalid" });
+  const phone = clean(b.phone, 13).replace(/[^\d+]/g, "");
   const record = {
     submittedAt: new Date().toISOString(),
-    store: safe(b.store, 120), name: safe(b.name, 80), phone: phone.slice(3),
+    store: safe(b.store, 120), name: safe(b.name, 80), phone: phone.replace(/^\+91/, ""),
     issues: safe((Array.isArray(b.issues) ? b.issues : []).slice(0, 10).join(", "), 400),
     comment: safe(b.comment, 1000)
   };
